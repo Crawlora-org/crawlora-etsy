@@ -1,0 +1,1122 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileListing": {
+      "properties": {
+        "category_name": {
+          "type": "string"
+        },
+        "create_date": {
+          "type": "integer"
+        },
+        "currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "favorites": {
+          "type": "integer"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_customizable": {
+          "type": "boolean"
+        },
+        "is_digital": {
+          "type": "boolean"
+        },
+        "is_sold_out": {
+          "type": "boolean"
+        },
+        "listing_id": {
+          "example": "1044347578",
+          "type": "string"
+        },
+        "materials": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "example": "$29.99",
+          "type": "string"
+        },
+        "price_int": {
+          "example": 2999,
+          "type": "integer"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "ships_from_country": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "state": {
+          "example": "active",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "update_date": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "views": {
+          "type": "integer"
+        },
+        "when_made": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileListingCard": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "image": {
+          "type": "string"
+        },
+        "is_sold_out": {
+          "type": "boolean"
+        },
+        "listing_id": {
+          "example": "1044347578",
+          "type": "string"
+        },
+        "price": {
+          "example": "$29.99",
+          "type": "string"
+        },
+        "price_int": {
+          "type": "integer"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "rating": {
+          "description": "Rating / RatingCount on a search card are the LISTING's own rating and\nreview count (`signals_rating`), which is the only rating Etsy's search\ncomponent tree exposes -- shop aggregates are not part of it.",
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "shop_rating": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileListingReviews": {
+      "properties": {
+        "avg_rating": {
+          "example": 4.9,
+          "type": "number"
+        },
+        "count": {
+          "example": 123,
+          "type": "integer"
+        },
+        "listing_id": {
+          "example": "1044347578",
+          "type": "string"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/etsy.MobileReview"
+          },
+          "type": "array"
+        },
+        "total_rating_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileReview": {
+      "properties": {
+        "buyer_avatar": {
+          "type": "string"
+        },
+        "buyer_login": {
+          "type": "string"
+        },
+        "buyer_name": {
+          "type": "string"
+        },
+        "buyer_user_id": {
+          "type": "string"
+        },
+        "date": {
+          "type": "integer"
+        },
+        "language": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "listing_image": {
+          "type": "string"
+        },
+        "listing_title": {
+          "type": "string"
+        },
+        "rating": {
+          "example": 5,
+          "type": "integer"
+        },
+        "receipt_id": {
+          "type": "string"
+        },
+        "seller_replied": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileSearchResponse": {
+      "properties": {
+        "count": {
+          "example": 112886,
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "query": {
+          "example": "handmade mug",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/etsy.MobileListingCard"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileShop": {
+      "properties": {
+        "average_rating": {
+          "example": 4.9,
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "is_star_seller": {
+          "type": "boolean"
+        },
+        "open_date": {
+          "type": "integer"
+        },
+        "reviews_count": {
+          "example": 363,
+          "type": "integer"
+        },
+        "seller_avatar": {
+          "type": "string"
+        },
+        "seller_login": {
+          "type": "string"
+        },
+        "seller_name": {
+          "type": "string"
+        },
+        "shop_id": {
+          "example": "12345678",
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "sold_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileShopCard": {
+      "properties": {
+        "active_listing_count": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_vacation": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string"
+        },
+        "open_date": {
+          "type": "integer"
+        },
+        "seller_avatar": {
+          "type": "string"
+        },
+        "shop_id": {
+          "example": "12345678",
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileShopListings": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/etsy.MobileListingCard"
+          },
+          "type": "array"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "shop_id": {
+          "example": "12345678",
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileShopReviews": {
+      "properties": {
+        "avg_rating": {
+          "example": 4.9,
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "offset": {
+          "example": 0,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/etsy.MobileReview"
+          },
+          "type": "array"
+        },
+        "shop_id": {
+          "example": "12345678",
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "total_rating_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.MobileShopSearchResponse": {
+      "properties": {
+        "query": {
+          "example": "ceramic",
+          "type": "string"
+        },
+        "shops": {
+          "items": {
+            "$ref": "#/definitions/etsy.MobileShopCard"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.listingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileListing"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.listingReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileListingReviews"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.shopListingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileShopListings"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.shopResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileShop"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.shopReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileShopReviews"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "etsy.shopSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/etsy.MobileShopSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/etsy/listing/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the details of one Etsy listing by its numeric `id`: title, description, URL, price and currency, quantity, favorites, views, materials, tags, images and category. It also has the shop id and name, listing state, sold-out, customizable and digital flags, when it was made, shipping origin country, and create and update dates.",
+        "operationId": "etsy-listing",
+        "parameters": [
+          {
+            "description": "Numeric Etsy listing id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1044347578"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.listingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Etsy listing detail",
+        "tags": [
+          "etsy"
+        ]
+      }
+    },
+    "/etsy/listing/{id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns buyer reviews for an Etsy listing, identified by the numeric `id`. Start from `offset` (0-based, default 0) and order with `sort` (`newest`, `oldest`, `highest_rating`, `lowest_rating` or `most_relevant`). The response has the average rating and total rating count; each review has buyer, date, rating, text, language and whether the seller replied.",
+        "operationId": "etsy-listing-reviews",
+        "parameters": [
+          {
+            "description": "Numeric Etsy listing id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1044347578"
+          },
+          {
+            "description": "0-based review offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Review sort order",
+            "enum": [
+              "newest",
+              "oldest",
+              "highest_rating",
+              "lowest_rating",
+              "most_relevant"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "newest"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.listingReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Etsy listing reviews",
+        "tags": [
+          "etsy"
+        ]
+      }
+    },
+    "/etsy/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Etsy listings across shops for the required keywords `q`, in Etsy's default relevance order. Page with `offset` (default 0) and `limit` (default 36, max 100). The response gives the total match `count`, and each result has listing id, title, URL, image, the formatted price string, shop id, and the listing's own rating and review count. Search cards do not carry price_int, currency, shop_name, quantity or sold-out state, because Etsy's search response has no such fields.",
+        "operationId": "etsy-search",
+        "parameters": [
+          {
+            "description": "Search keywords",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "handmade mug"
+          },
+          {
+            "description": "0-based result offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Page size (default 36, max 100)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 36
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Etsy listings",
+        "tags": [
+          "etsy"
+        ]
+      }
+    },
+    "/etsy/shop/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Etsy shops by the required keyword `q`, returning up to `limit` shops (default 10). Each shop has its id, name, avatar, location, active listing count, open date and a vacation-mode flag.",
+        "operationId": "etsy-shop-search",
+        "parameters": [
+          {
+            "description": "Shop search keyword",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "ceramic"
+          },
+          {
+            "description": "Max shops to return (default 10)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.shopSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Etsy shops",
+        "tags": [
+          "etsy"
+        ]
+      }
+    },
+    "/etsy/shop/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an Etsy shop profile: seller, headline, rating, and sold count. Accepts a numeric shop id or a shop name.",
+        "operationId": "etsy-shop",
+        "parameters": [
+          {
+            "description": "Numeric Etsy shop id or shop name",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "gaguatelier"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.shopResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Etsy shop profile",
+        "tags": [
+          "etsy"
+        ]
+      }
+    },
+    "/etsy/shop/{id}/listings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the listings in an Etsy shop, identified by the required `id` (a numeric shop id or a shop name). Narrow with `q` to filter within the shop's own catalogue, and page with `offset` (default 0) and `limit` (default 24). Each listing has its id, title, URL, image, price, currency, quantity, shop rating and sold-out flag.",
+        "operationId": "etsy-shop-listings",
+        "parameters": [
+          {
+            "description": "Numeric Etsy shop id or shop name",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "gaguatelier"
+          },
+          {
+            "description": "Keyword filter within the shop's own catalog",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "mug"
+          },
+          {
+            "description": "0-based listing offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Page size (default 24)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 24
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.shopListingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an Etsy shop's listings",
+        "tags": [
+          "etsy"
+        ]
+      }
+    },
+    "/etsy/shop/{id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns buyer reviews for an Etsy shop, identified by the required `id` (a numeric shop id or a shop name). Page with `offset` (default 0) and `limit` (default 14). The response has the average rating and total rating count. Each review has buyer, date, rating, text, language, the reviewed listing, and whether the seller replied.",
+        "operationId": "etsy-shop-reviews",
+        "parameters": [
+          {
+            "description": "Numeric Etsy shop id or shop name",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "gaguatelier"
+          },
+          {
+            "description": "0-based review offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          },
+          {
+            "description": "Page size (default 14)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 14
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/etsy.shopReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Etsy shop reviews",
+        "tags": [
+          "etsy"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "etsy"
+    }
+  ]
+}
